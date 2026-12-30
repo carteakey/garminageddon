@@ -13,6 +13,18 @@ Pick a task, note your claim in `findings/YYYY-MM-DD-<topic>.md`, record hashes 
 - [x] **F5. Parser fuzz corpus** — DONE 2026-10-30: offline-ready kit in `refs/fuzz-corpus/` (8 seeds, 3.9 MB, hashes in findings) + `refs/tools/fuzz_mutate.py` (deterministic, format-aware: GPX/JPEG/VPM/SRF/TYP) + `refs/tools/fuzz_harness.py` (baseline/inject/collect; inject is user-invoked only, mount-ro everywhere else). Pre-fuzz baseline captured (27 records, snapshot sha256 c4c51c55…). **Bonus: `Voice/*.sum` = u32 LE additive sum of the .vpm** (verified ×2) — voice parser is fuzzable without an integrity barrier. Loop ready for user cycles; see `refs/fuzz-corpus/PLAN.md` + `findings/2026-10-30-F5-fuzz-kit.md`.
 - [x] **F6. Map format recon** — DONE 2026-10-30: `refs/tools/parse_garmin_img.py` (full DSKIMG/FAT/TRE/GMP/MPS parser, validated on all 3 imgs). See `findings/2026-10-30-F6-map-subfiles.md`. Highlights: gmapprom = GMP-tiled NT map FID 2920 (178 tiles, MD2/MDR/TRF/TYP + plaintext 25-char unlock-style code `<UNLOCK_CODE_REDACTED>` in MPS); .gma = "GARMIN GMA" v1, 256+2048+256-byte high-entropy sections (open: field semantics); Garmin imgs pad to zero byte-sum, mkgmap's don't.
 
+- [x] **F11. Custom-page path (dashboards)** — DONE 2026-12-29: `/Dashboards/*.dshb` are
+  `gir\0` containers (Garmin GUI XML + PNGs), declared by the device as `DSHBv1` at
+  `Dashboards/`. 7 shipped pages hashed. A custom page needs **no** firmware patch, no GCD,
+  no flash. See `findings/2026-12-29-F11-dashboard-page-path.md`.
+- [ ] **F11b. GIR integrity gate** — 15-min empirical test: byte-length-preserving XML edit
+  (`DigiGreenId` red 112->255) as `MyDigi_480x272.dshb` in `/Dashboards`, reboot, select.
+  Settles whether the unknown `0x10` header word is enforced. Then a `gir_tool.py`
+  round-trip builder (7 samples as test vectors).
+- [ ] **F12. USB brownout** — device flaps (`091e:455b` preboot <-> `091e:255b` runtime),
+  drops before the LUN scan; needs powered hub / charged pack for sustained sessions.
+
+
 ## User-assisted
 
 - [ ] **F7.** Bluetooth: pair a phone to the nüvi (Settings → Bluetooth), confirm service list (HFP/PBAP/A2DP?), then we fuzz AT/phonebook fields from host.

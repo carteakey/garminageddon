@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Model | Garmin nüvi 2595 (2012, 5" 480×272 resistive touch, BT handsfree, voice command) |
-| USB VID:PID | `091e:255b` (live-verified 2026-10-30; usb.ids: "Nuvi 2505LM" — 25x5 family shares it. `091e:455b` previously recorded here was wrong: not in usb.ids, never observed) |
+| USB VID:PID | `091e:255b` (live-verified 2026-10-30; usb.ids: "Nuvi 2505LM" — 25x5 family shares it. `091e:455b` **is** real — corrected 2026-12-29: same unit/serial enumerates as `455b` (bcdDevice 0.01, Mfr=Garmin, Product=\"nüvi 2595\") for ~2-8 s at the **preboot/loader** stage, then re-enumerates as `255b` (bcdDevice 5.09, no string descriptors) once GarminOS is up. Both expose an MSC interface (usb-storage binds in both). |
 | UnitId / serial | `<UNIT_ID>` (matches serial `<SERIAL>` in sysfs) |
 | Software part number | `006-B1371-00` |
 | Firmware | Software Version **8.20** (last updated era: 2012–2014) |
@@ -36,12 +36,14 @@
   SQLite/                    dbs (system.db, recent_searches.db, ...)
   Diag/                      ← forensic goldmine, see 02-RECON.md
   Logs/UIStats.log           UI usage stats
+  splash.bmp                 480x272 24-bit BMP boot splash — plain file, custom trefoil installed
 /Garmin/                     user-visible Garmin dir
   gmapsupp.img               ← OSM Ontario map we installed (2026-10-30), md5 38a474ec5bb5f71996074e91fac8cf0b, 523 MB
   GarminDevice.xml           device capabilities + BatteryLog DataType declaration
   ASR/pbd_cache/             POI search cache
   Diag/GarminOS.log          power-down log (2014–2021)
 /GPX/                        Current.gpx, Position.gpx, Archive/ (40 MB of tracks)
+/Dashboards/               7 shipped .dshb dashboard pages (DSHBv1, gir container) — F11
 /Tracker/, /Voice/, /Vehicle/, /Themes/, /Pictures/, /Text/, /Help/, /Tutorials/
 ```
 
