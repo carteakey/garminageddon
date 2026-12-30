@@ -59,3 +59,24 @@ Likely candidates: BT module firmware, FM tuner, sensor hub. Exact part-number �
 - `binwalk` not installed on host. Host: CachyOS (Arch-based), zsh. `pacman -S gpsbabel` available for USB protocol work; Ghidra needs install (AUR or ghidra package).
 - GCD files from Garmin servers use the same `GARMIN` container as RemoteSW blobs — the unpacker we write works on both.
 - Firmware part number to hunt: **`006-B1371-00`** (SW 8.20 current; older versions also valuable).
+
+## Map integrity sidecars (`.sum`) — solved 2026-12-29
+
+`.System/*.sum` are 4-byte **big-endian** values equal to the **additive byte-sum** of the
+paired `.img` — the same scheme F5 found for `Voice/*.vpm`, stored big-endian here.
+
+| `.img` | size | computed byte-sum | `.sum` on disk | verdict |
+|---|---|---|---|---|
+| `gmapprom.img` | 2,004,221,952 | `0xf43f9400` | `0x00943ff4` | MATCH |
+| `gmapbmap.img` | 51,003,392 | `0x476ebb00` | `0x00bb6e47` | MATCH |
+| `gmaptz.img` | 588,800 | `0x03a83700` | `0x0037a803` | MATCH |
+
+Consequences: map `.img` files are verifiable **offline** (no device needed), and a modified
+map can be re-checksummed trivially — the `.sum` is an integrity check, not a cryptographic
+barrier, exactly like the GCD CheckPoint. All three maps verified intact after this session.
+
+Also observed: a hidden `.System/.gmapprom.img.PhsL3m` (23.8 MB, 23:09) appeared and then
+self-deleted while the unit was attached — GarminOS's atomic-write temp pattern (dotfile +
+6 random chars). Captured in the 2026-12-29 backup. Cause unknown (possibly an interrupted
+map rewrite after the brownouts). If it reappears, the unit is rewriting `gmapprom.img` —
+check the map against its `.sum` afterwards.

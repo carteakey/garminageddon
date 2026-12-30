@@ -25,6 +25,12 @@ Pick a task, note your claim in `findings/YYYY-MM-DD-<topic>.md`, record hashes 
   drops before the LUN scan; needs powered hub / charged pack for sustained sessions.
 
 
+- [x] **F13. Full device backup** — DONE 2026-12-29: file-level copy of the whole FAT32
+  volume (10,031 files, 4.9 GB) + F11 artifacts, verified (manifest + rsync dry-run + sha256
+  spot checks + map `.sum` integrity). At `/mnt/media/garminageddon-backups/2026-12-29/` on
+  yeti-cachy: `MANIFEST.md`, `VERIFICATION.txt`, and git bundle at `ecf612d`.
+  **Not yet replicated off that host.**
+
 ## User-assisted
 
 - [ ] **F7.** Bluetooth: pair a phone to the nüvi (Settings → Bluetooth), confirm service list (HFP/PBAP/A2DP?), then we fuzz AT/phonebook fields from host.
