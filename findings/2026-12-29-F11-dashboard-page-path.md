@@ -59,7 +59,7 @@ as F2b, minus the crypto.
 
 ### The XML layout (the interesting part)
 
-`GarminDigi_480x272.dshb` carries a **429-line** XML dashboard:
+`GarminDigi_480x272.dshb` carries a **348-line, 15,995 B** XML dashboard:
 
 ```xml
 <Dashboard xsi:noNamespaceSchemaLocation="DashboardSchema.xsd"
@@ -107,7 +107,7 @@ files coexist with a single `GARMIN_DEFAULT` row ⇒ the folder is scanned, not 
 |---|---|---|
 | `GarminAsym_480x272.dshb` | `4ea384fbb71d4c1fad75a3ba6bbcb659c097a2c41e5d655983a3632840a9c256` | 74058 B, 12 PNG, Asym |
 | `GarminCycle_480x272.dshb` | `3b11e31a2df9acd7a258b281ad3ce36169947d504a1445c52b6e4ae007a8c18e` | 40114 B |
-| `GarminDigi_480x272.dshb` | `238503129478bbd9bfe19243e9f7b69cd2ec4b811cc79873f07c1ea8693450d5` | 35271 B, 10 PNG, XML 429 lines |
+| `GarminDigi_480x272.dshb` | `238503129478bbd9bfe19243e9f7b69cd2ec4b811cc79873f07c1ea8693450d5` | 35271 B, 10 PNG, XML 15,995 B |
 | `GarminGlass_480x272.dshb` | `b3687f3ebed472d9178e90f25e4f8d347daaaba06256b13a1605079ac29307d3` | 38125 B |
 | `GarminMuscle_480x272.dshb` | `58ec81caf3d0ef86e350dedaecba4df9b6fc2c4615aa548a66ca0b502d421555` | 123375 B, 20 PNG |
 | `GarminNavigon_480x272.dshb` | `b72ae1caeac94f9a6ec69afee9aed478cb13198619e692e791d961e65971e0a4` | 31582 B |
@@ -178,3 +178,16 @@ Rollback: delete the file. No flash was written; the boot chain is untouched.
 Ops note for future sessions: unmount the volume cleanly. An open file on a stale mount
 (Gwenview holding `Pictures/Image 9.jpg`) pins the FAT superblock and every later mount
 fails with `already mounted or mount point busy` even though `/proc/mounts` is empty.
+
+## Correction (2026-12-29, F14 — after `gir_tool.py`)
+
+The XML extent quoted above as 32,917 B / 429 lines was **wrong**: it ran from `<?xml` to the
+last `>` in the file, which crosses into the PNG region. The true XML runs from `xml_off`
+(0x8E8) to the first PNG (0x4763) = **15,995 B / 348 lines**. The element inventory and token
+vocabulary in this finding were taken from that text and still stand.
+
+`refs/tools/gir_tool.py` now models every byte of the container: `regions` tiles all 8
+dashboards with no gap, and `verify` passes on all 8. The `0x10` header word is **not** a
+crc32/adler32/byte-sum/u32-sum/md5/sha1 over the header, chunk table, dir, XML, PNGs or whole
+file, and it is unchanged by a 6-byte XML edit — so it is an id (not a checksum), pending the
+F11b device result.
