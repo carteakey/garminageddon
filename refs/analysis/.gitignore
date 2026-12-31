@@ -1,0 +1,4 @@
+# Generated analysis outputs: large (10-42 MB) and reproducible from refs/firmware/.
+# Regenerate with refs/tools/fw_index.py and refs/tools/fw_xref.py --scan-pcrel.
+*
+!.gitignore
