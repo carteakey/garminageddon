@@ -4,3 +4,7 @@ refs/firmware/*
 # Extracted firmware streams
 refs/remote-sw/gcdv2/
 __pycache__/
+
+# REA wave: large generated indexes and staged firmware
+refs/analysis/
+refs/firmware/
