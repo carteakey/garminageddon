@@ -11,6 +11,7 @@
 ## Status board
 
 **Live state lives in [`STATUS.md`](STATUS.md) — that file wins over anything here.**
+Wave history: [`docs/WAVE-2026-12-31.md`](docs/WAVE-2026-12-31.md) (10 seats, closed).
 
 | Track | Status |
 |---|---|

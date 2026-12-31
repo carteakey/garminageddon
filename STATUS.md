@@ -1,6 +1,8 @@
 # STATUS — single source of truth
 
 Last updated 2026-12-31, after the first REA wave (10 parallel seats) and the F11/F13/F14 line.
+**The wave is closed and all seats are stopped** — operational record in
+[`docs/WAVE-2026-12-31.md`](docs/WAVE-2026-12-31.md). Nothing is running; no work is in flight.
 This file supersedes the status board in `README.md` and the "current focus" claims in
 `03-ATTACK-SURFACE.md` and `docs/REA-BRIEF.md`. If they disagree with this file, this file wins.
 
@@ -22,6 +24,7 @@ tag (F1, F2b, F4, F4b, F11, F13, F14, rea01…).
 | Networking | **None.** No Wi-Fi, no Ethernet, no IP stack. The manifest declares zero network data types. USB is mass-storage only (F3) |
 | Battery | 14 years old, deep-discharged since 2021. **Browns out on laptop-port current** |
 | State | **Currently unplugged** from the host |
+| **Non-stock file on the device** | `/Dashboards/MyDigi_480x272.dshb` — the F11b probe (6 bytes differ from `GarminDigi`). Deleting it restores a factory set; the pristine copy is in the backup |
 
 ---
 
@@ -112,7 +115,8 @@ before reporting; it changed nothing.
 
 Treat both topics as **unresearched**, not as "done". If they are needed, do them inline rather
 than via a seat, or dispatch with a mandatory-verification gate that fails the task when
-`findings/<slug>.md` does not exist.
+`findings/<slug>.md` does not exist. Full timeline and per-seat outcome table:
+[`docs/WAVE-2026-12-31.md`](docs/WAVE-2026-12-31.md).
 
 The other eight seats all produced committed findings, so this is not a systemic Orcherd failure
 — it is specific to those two briefs.
