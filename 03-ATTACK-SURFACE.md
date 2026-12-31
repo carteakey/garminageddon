@@ -2,6 +2,30 @@
 
 Context: user's own device; RE/attack work authorized. Goal = code execution in GarminOS (or at minimum: controlled crashes, firmware dump, deep RE). UART/JTAG deferred — software first.
 
+> ## Reframing — 2026-12-31 (read before the rest of this file)
+>
+> The goal has moved. The original framing was "get code execution"; the REA wave showed the
+> **no-code paths are cheaper, proven, and reversible**, so they now rank first:
+>
+> **T0-A — custom page without code execution.** Two independent routes:
+> dashboards (`/Dashboards/*.dshb`, a `gir` container of GUI XML + PNGs — solved, tooled, F11/F14)
+> and help pages (`/Help/*.htm` rendered by the Garmin "GML" engine, indexed by
+> `HelpDefTable.xml` — mapped by rea02/rea08, device proof pending via
+> `refs/tools/help_page_test.py`).
+>
+> **T0-B — live data without code execution.** The device has **no IP stack at all**, so Tailscale
+> or Home Assistant cannot run on it. The only live channel is **Smartphone Link (CSM/PL2) over
+> Bluetooth SPP** (rea07). FMI looked promising and is a dead end: it is real and fully compiled
+> in, but gated by a **hardware dock identity** ("Smart FMI" on the mount connector), not a flag
+> (rea01). `AT+ESLP` is unrelated — it is a BT MAP/OBEX-SMS AT extension.
+>
+> **T2 is no longer "not started".** Custom firmware delivery is **proven on hardware** (see
+> `findings/2026-10-30-T2-flashback-test.md`): container solved, builder byte-identical, preboot
+> accepted and flashed our GCD. What remains for arbitrary code is patching `fw_all` itself and
+> getting it to execute — that work is **unresearched** (STATUS §7).
+>
+> Targets below are kept for provenance. For current priorities read `STATUS.md` §3.
+
 ## T1 — Mass-storage file parsers (easiest, reliable feedback)
 
 Every boot/import the device parses attacker-writable files from the FAT volume:

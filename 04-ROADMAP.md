@@ -31,6 +31,24 @@ Pick a task, note your claim in `findings/YYYY-MM-DD-<topic>.md`, record hashes 
   yeti-cachy: `MANIFEST.md`, `VERIFICATION.txt`, and git bundle at `ecf612d`.
   **Not yet replicated off that host.**
 
+- [x] **F15. REA wave (10 parallel seats)** — DONE 2026-12-31: 8 of 10 briefs produced
+  committed findings under `findings/2026-12-30-*` (FMI, HTML/GML engine, XML UI surfaces,
+  splash/wallpaper, screenshots, weather transport, DeviceConfig, REA infra). Deliverable
+  overview in `STATUS.md`. Two seats (`dshb` runtime, `GUPDATE.zip` exec chain) completed twice
+  with an **empty result and no findings file** — both topics remain unresearched; see STATUS §7.
+- [x] **F16. Map `.sum` integrity scheme** — DONE: additive byte-sum stored big-endian; all three
+  maps verify. Corollary: map `.img` files are checkable offline and re-checksummable, so the
+  `.sum` is not a cryptographic barrier. See `02-RECON.md` §6 + F13.
+- [ ] **F17. Custom help page on device** — `refs/tools/help_page_test.py` writes
+  `/Help/American_English/radpage.htm` and repoints two help shortcuts. **Blocked: device
+  unplugged.** One command each way (`--check` / `--apply` / `--revert`).
+- [ ] **F18. Smartphone Link (CSM/PL2) wire protocol over BT SPP** — the only live-data route.
+  Transport and UI identified by rea07; grammar unknown. Highest-value remaining RE item.
+- [ ] **F19. Firmware corpus** — 8.30 re-fetched and hash-verified against F1; the other 13
+  versions are lost and re-hydration is **blocked on egress** from yeti (rea10). Forgejo repo
+  unconfirmed (no token).
+
+
 ## User-assisted
 
 - [ ] **F7.** Bluetooth: pair a phone to the nüvi (Settings → Bluetooth), confirm service list (HFP/PBAP/A2DP?), then we fuzz AT/phonebook fields from host.

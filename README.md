@@ -10,21 +10,30 @@
 
 ## Status board
 
+**Live state lives in [`STATUS.md`](STATUS.md) — that file wins over anything here.**
+
 | Track | Status |
 |---|---|
-| OSM Ontario map installed + verified | ✅ done 2026-10-30 |
-| Battery forensics (verdict: EOL) | ✅ done |
-| Filesystem recon (maps/ASR/SID/RemoteSW/diag) | ✅ done |
-| Official firmware `.gcd` acquisition | 🔄 in progress |
-| GCD container unpacker | ⬜ pending |
-| Ghidra analysis of main firmware | ⬜ pending |
-| Garmin USB protocol probe (vendor interface) | ⬜ pending |
-| Parser fuzzing loop (GPX/JPEG → trap-log oracle) | ✅ kit built 2026-10-30 (baseline captured; awaiting user inject/collect cycles) |
-| Bluetooth HFP/AT fuzzing | ⬜ pending (needs user pairing) |
-| Hardware phase: UART pads / JTAG | ⬜ future |
+| Device identity, filesystem recon, map `.sum` scheme | ✅ done (F13) |
+| GCD container format + builder | ✅ solved, byte-identical rebuild (F2b) |
+| Custom firmware delivery on hardware | ✅ proven end-to-end (T2 flashback) |
+| Bootloader RE, update trigger, gates | ✅ done (F4, F4b) |
+| **Dashboard pages = data files** (`gir` + GUI XML) | ✅ solved + tooling (F11, F14) — *device verification pending* |
+| Full device backup | ✅ verified four ways (F13) |
+| GML/HTML engine + Help index | ✅ mapped (rea02, rea08) — *custom page unproven on device* |
+| splash / wallpaper render path | ✅ BMP 24-bpp, read by the GUI (rea04) |
+| DeviceConfig flags, screenshots, weather, FMI | ✅ mapped (rea03, rea05, rea07, rea01) |
+| **Custom `.htm` help page on device** | 🔄 tool ready, **blocked: device unplugged** |
+| Smartphone Link (CSM/PL2) live-data protocol | ⬜ open — the only live-data route |
+| `dshb` runtime loader / `GUPDATE.zip` exec chain | ⬜ **unresearched** (seat persistence failure, STATUS §7) |
+| 14-version firmware corpus | ⬜ 8.30 re-verified; rest blocked on egress |
+| Parser fuzzing loop / BT fuzzing / UART+JTAG | ⬜ pending, need device sessions |
 
 ## Agent briefing — READ THIS FIRST
 
+- `STATUS.md` — **single source of truth for current state**: what is proven, what is
+  open, what is blocked and on whom, where every artifact lives, and the operational
+  gotchas (brownout, FAT `EBUSY`, UTF-16 strings, no capstone/Ghidra on yeti). Read it first.
 - `01-DOSSIER.md` — device identity, state, all identifiers. Everything you cite should match this.
 - `02-RECON.md` — findings so far (filesystem, logs, blobs). Don't re-discover what's here.
 - `03-ATTACK-SURFACE.md` — ranked vectors + what each needs.
